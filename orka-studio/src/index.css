@@ -1,0 +1,933 @@
+:root {
+  /* =========================================================
+     DARK THEME (Default: Clotra Cosmic Void & Luminous Violet)
+     ========================================================= */
+  --bg-primary: #030014;
+  --bg-surface: rgba(10, 7, 28, 0.72);
+  
+  /* Glass Panels */
+  --glass-bg: rgba(12, 9, 32, 0.75);
+  --glass-bg-hover: rgba(18, 14, 45, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-highlight: rgba(196, 181, 253, 0.35);
+  --glass-border-glow: rgba(124, 58, 237, 0.65);
+  --glass-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 30px rgba(99, 102, 241, 0.12);
+  --glass-inset-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(28px) saturate(190%);
+  --glass-input-bg: rgba(6, 4, 18, 0.75);
+
+  /* Nested Cards (Events, Telemetry, Subtasks) */
+  --card-nested-bg: rgba(18, 14, 44, 0.65);
+  --card-nested-border: rgba(255, 255, 255, 0.08);
+  --card-nested-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+  /* Terminal Code Block */
+  --code-bg: #020108;
+  --code-border: rgba(124, 58, 237, 0.25);
+  --code-text: #38bdf8;
+
+  /* Specialty containers */
+  --critical-path-bg: rgba(99, 102, 241, 0.1);
+  --critical-path-border: rgba(99, 102, 241, 0.3);
+  --risk-diag-bg: rgba(245, 158, 11, 0.08);
+  --risk-diag-border: rgba(245, 158, 11, 0.25);
+  --risk-diag-text: #fbbf24;
+
+  /* Luminous Clotra Accents */
+  --primary-accent: #8b5cf6;       /* Electric violet */
+  --primary-glow: #6366f1;         /* Indigo flare */
+  --secondary-accent: #c084fc;     /* Lavender */
+  --cyan-accent: #60a5fa;          /* Ethereal blue */
+  --emerald-accent: #34d399;       /* Mint */
+  --amber-accent: #fbbf24;
+  --rose-accent: #f43f5e;
+
+  /* Typography */
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
+
+  /* Agent Theming */
+  --agent-planner-bg: rgba(99, 102, 241, 0.08);
+  --agent-planner-border: rgba(99, 102, 241, 0.3);
+  --agent-coder-bg: rgba(168, 85, 247, 0.08);
+  --agent-coder-border: rgba(168, 85, 247, 0.3);
+  --agent-qa-bg: rgba(16, 185, 129, 0.08);
+  --agent-qa-border: rgba(16, 185, 129, 0.3);
+
+  --header-bg: rgba(4, 2, 16, 0.78);
+  
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+[data-theme='light'] {
+  /* =========================================================
+     LIGHT THEME: PURE MONOCHROME (WHITE & BLACK)
+     ========================================================= */
+  --bg-primary: #ffffff;
+  --bg-surface: #ffffff;
+  
+  /* Glass Panels: Minimalist White */
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #ffffff;
+  --glass-border: #e4e4e7;
+  --glass-border-highlight: #000000;
+  --glass-border-glow: #000000;
+  --glass-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --glass-inset-highlight: none;
+  --glass-blur: none;
+  --glass-input-bg: #ffffff;
+
+  /* Nested Cards */
+  --card-nested-bg: #f8f8f9;
+  --card-nested-border: #e4e4e7;
+  --card-nested-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+  /* Terminal Code Block: High-contrast developer black */
+  --code-bg: #09090b;
+  --code-border: #27272a;
+  --code-text: #fafafa;
+
+  /* Specialty containers */
+  --critical-path-bg: #f4f4f5;
+  --critical-path-border: #e4e4e7;
+  --risk-diag-bg: #f4f4f5;
+  --risk-diag-border: #e4e4e7;
+  --risk-diag-text: #000000;
+
+  /* Pure Black & White Accents */
+  --primary-accent: #000000;
+  --primary-glow: #27272a;
+  --secondary-accent: #18181b;
+  --cyan-accent: #000000;
+  --emerald-accent: #18181b;
+  --amber-accent: #27272a;
+  --rose-accent: #000000;
+
+  /* Typography: Stark pure black and deep zinc */
+  --text-main: #000000;
+  --text-muted: #52525b;
+  --text-dim: #71717a;
+
+  /* Agent Theming: Clean white cards with subtle borders */
+  --agent-planner-bg: #ffffff;
+  --agent-planner-border: #e4e4e7;
+  --agent-coder-bg: #ffffff;
+  --agent-coder-border: #e4e4e7;
+  --agent-qa-bg: #ffffff;
+  --agent-qa-border: #e4e4e7;
+
+  --header-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================================
+   CLOTRA ATMOSPHERIC VISUALS (Dark Mode Only)
+   ========================================================= */
+.clotra-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme='light'] .clotra-atmosphere {
+  display: none !important;
+}
+
+/* Fan Rays radiating from Left & Right */
+.clotra-ray-mesh-left {
+  position: absolute;
+  top: 5%;
+  left: -220px;
+  width: 750px;
+  height: 850px;
+  background: 
+    radial-gradient(ellipse at 0% 50%, rgba(99, 102, 241, 0.45) 0%, rgba(124, 58, 237, 0.25) 40%, transparent 75%),
+    conic-gradient(from 265deg at 0% 50%, transparent 0deg, rgba(124, 58, 237, 0.3) 18deg, transparent 38deg, rgba(99, 102, 241, 0.25) 58deg, transparent 78deg);
+  filter: blur(50px);
+  opacity: 0.9;
+}
+
+.clotra-ray-mesh-right {
+  position: absolute;
+  top: 5%;
+  right: -220px;
+  width: 750px;
+  height: 850px;
+  background: 
+    radial-gradient(ellipse at 100% 50%, rgba(99, 102, 241, 0.45) 0%, rgba(124, 58, 237, 0.25) 40%, transparent 75%),
+    conic-gradient(from 85deg at 100% 50%, transparent 0deg, rgba(124, 58, 237, 0.3) 18deg, transparent 38deg, rgba(99, 102, 241, 0.25) 58deg, transparent 78deg);
+  filter: blur(50px);
+  opacity: 0.9;
+}
+
+/* Luminous Celestial Curved Horizon Arch at the bottom */
+.clotra-horizon-arch {
+  position: absolute;
+  bottom: -360px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1480px;
+  height: 660px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 8%, rgba(99, 102, 241, 0.5) 0%, rgba(124, 58, 237, 0.3) 32%, rgba(3, 0, 20, 0.98) 70%);
+  border-top: 3px solid rgba(199, 210, 254, 0.9);
+  box-shadow: 
+    0 -18px 55px rgba(99, 102, 241, 0.75),
+    0 -45px 130px rgba(124, 58, 237, 0.55),
+    0 -90px 240px rgba(79, 70, 229, 0.35),
+    inset 0 4px 35px rgba(224, 231, 255, 0.65);
+  pointer-events: none;
+}
+
+/* Concentric Ripple Rings in Bottom Center */
+.clotra-target-ripple {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  box-shadow: 
+    0 0 45px rgba(99, 102, 241, 0.65),
+    inset 0 0 35px rgba(124, 58, 237, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-ring 4s infinite ease-in-out;
+  pointer-events: auto;
+}
+
+.clotra-target-ripple-inner {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  border: 1px solid rgba(165, 180, 252, 0.6);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.7) 0%, rgba(124, 58, 237, 0.45) 70%);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clotra-target-center-button {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.clotra-target-center-button:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 1);
+}
+
+@keyframes pulse-ring {
+  0% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+  50% { transform: translateX(-50%) scale(1.05); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+}
+
+/* Capability Dock along the arch */
+.clotra-arch-dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 1.25rem 0 1.75rem;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+
+.clotra-dock-item {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(18, 14, 44, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c4b5fd;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.clotra-dock-item:hover {
+  transform: translateY(-4px) scale(1.15);
+  border-color: rgba(165, 180, 252, 0.85);
+  box-shadow: 0 0 22px rgba(99, 102, 241, 0.7);
+  color: #ffffff;
+  background: rgba(99, 102, 241, 0.4);
+}
+
+[data-theme='light'] .clotra-dock-item {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='light'] .clotra-dock-item:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   CLOTRA HERO TYPOGRAPHY & CAPSULE (Matches Picture)
+   ========================================================= */
+.clotra-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3.5rem 1rem 2rem;
+  gap: 1.25rem;
+  position: relative;
+  z-index: 10;
+}
+
+.clotra-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(12, 9, 32, 0.85);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+  padding: 4px 16px 4px 6px;
+  gap: 10px;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+}
+
+[data-theme='light'] .clotra-hero-badge {
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  box-shadow: none;
+}
+
+.clotra-badge-tag {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  letter-spacing: 0.5px;
+}
+
+[data-theme='light'] .clotra-badge-tag {
+  background: #000000;
+  color: #ffffff;
+}
+
+.clotra-badge-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.clotra-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0;
+}
+
+[data-theme='light'] .clotra-hero-title {
+  color: #000000;
+}
+
+.clotra-hero-title span {
+  display: block;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+[data-theme='light'] .clotra-hero-title span {
+  color: #000000;
+}
+
+.clotra-hero-subtitle {
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: var(--text-muted);
+  max-width: 660px;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* =========================================================
+   CLOTRA HERO BUTTONS (Pure White Pill & Lavender Glass Pill)
+   ========================================================= */
+.btn-clotra-primary {
+  background: #ffffff;
+  color: #030014;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 0.85rem 1.8rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3), 0 0 25px rgba(99, 102, 241, 0.35);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-clotra-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(255, 255, 255, 0.5), 0 0 35px rgba(99, 102, 241, 0.55);
+  background: #f8fafc;
+}
+
+.btn-clotra-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-theme='light'] .btn-clotra-primary {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme='light'] .btn-clotra-primary:hover:not(:disabled) {
+  background: #18181b;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-clotra-secondary {
+  background: rgba(139, 92, 246, 0.22);
+  color: #ffffff;
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  padding: 0.85rem 1.8rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-clotra-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(139, 92, 246, 0.35);
+  border-color: rgba(221, 214, 254, 0.7);
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.35);
+}
+
+.btn-clotra-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-theme='light'] .btn-clotra-secondary {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='light'] .btn-clotra-secondary:hover:not(:disabled) {
+  background: #f4f4f5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Nav CTA Pill Button */
+.btn-clotra-nav {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.btn-clotra-nav:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.7);
+}
+
+[data-theme='light'] .btn-clotra-nav {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: none;
+}
+
+/* =========================================================
+   SCROLLBAR & CORE PANELS
+   ========================================================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-accent);
+}
+
+/* Glassmorphism Panel Core */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow), var(--glass-inset-highlight);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border-highlight), transparent);
+  pointer-events: none;
+}
+
+.glass-panel:hover {
+  border-color: var(--glass-border-glow);
+  box-shadow: 0 20px 50px -5px rgba(99, 102, 241, 0.25), var(--glass-inset-highlight);
+  transform: translateY(-2px);
+}
+
+[data-theme='light'] .glass-panel {
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='light'] .glass-panel::before {
+  display: none;
+}
+
+[data-theme='light'] .glass-panel:hover {
+  border-color: #000000;
+  box-shadow: 0 6px 24px -2px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Header styling */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--header-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme='light'] .header-nav {
+  border-bottom: 1px solid #e4e4e7;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* ORKA New Logo & Brand Wordmark */
+.orka-brand-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.orka-logo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.orka-brand-container:hover .orka-logo-badge {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.orka-logo-svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.65));
+}
+
+.orka-logo-halo {
+  fill: rgba(99, 102, 241, 0.16);
+  stroke: rgba(165, 180, 252, 0.25);
+  stroke-width: 1;
+}
+
+.orka-orbit-stroke {
+  stroke: url(#orkaGradPrimary);
+  transition: stroke 0.3s ease;
+}
+
+.orka-fin-fill {
+  fill: url(#orkaGradPrimary);
+  transition: fill 0.3s ease;
+}
+
+.orka-eye-beacon {
+  fill: #ffffff;
+  animation: pulse-glow 2.5s infinite ease-in-out;
+}
+
+.orka-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.orka-brand-text .logo-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.orka-brand-text .logo-subtitle {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--primary-accent);
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+/* Light Theme: Pure stark minimalist Black & White */
+[data-theme='light'] .orka-logo-svg {
+  filter: none;
+}
+
+[data-theme='light'] .orka-logo-halo {
+  fill: #f4f4f5;
+  stroke: #e4e4e7;
+}
+
+[data-theme='light'] .orka-orbit-stroke {
+  stroke: #000000 !important;
+}
+
+[data-theme='light'] .orka-fin-fill {
+  fill: #000000 !important;
+}
+
+[data-theme='light'] .orka-eye-beacon {
+  fill: #ffffff;
+}
+
+[data-theme='light'] .orka-brand-text .logo-subtitle {
+  color: #71717a;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link-item {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-link-item:hover {
+  color: var(--text-main);
+  background: var(--card-nested-bg);
+}
+
+.nav-link-item.active {
+  color: #ffffff;
+  background: rgba(124, 58, 237, 0.35);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+}
+
+[data-theme='light'] .nav-link-item.active {
+  color: #ffffff;
+  background: #000000;
+  border: 1px solid #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background: var(--card-nested-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  transform: translateY(-1px);
+}
+
+[data-theme='light'] .theme-toggle-btn {
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  color: #000000;
+}
+
+[data-theme='light'] .theme-toggle-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+/* Layout container */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* Grid Layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Form Inputs */
+.input-goal {
+  width: 100%;
+  background: var(--glass-input-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 1.1rem 1.35rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  transition: all 0.25s ease;
+  resize: vertical;
+  min-height: 95px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.input-goal:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+[data-theme='light'] .input-goal {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #000000;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .input-goal:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+/* Badges with Glass Look */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.status-pending { background: rgba(245, 158, 11, 0.15); color: var(--amber-accent); border: 1px solid rgba(245, 158, 11, 0.4); }
+.status-compiling { background: rgba(99, 102, 241, 0.15); color: var(--cyan-accent); border: 1px solid rgba(99, 102, 241, 0.4); }
+.status-executing { background: rgba(168, 85, 247, 0.15); color: var(--secondary-accent); border: 1px solid rgba(168, 85, 247, 0.4); }
+.status-completed { background: rgba(16, 185, 129, 0.15); color: var(--emerald-accent); border: 1px solid rgba(16, 185, 129, 0.4); }
+.status-failed { background: rgba(244, 63, 94, 0.15); color: var(--rose-accent); border: 1px solid rgba(244, 63, 94, 0.4); }
+
+[data-theme='light'] .status-pill {
+  background: #f4f4f5;
+  color: #000000;
+  border: 1px solid #e4e4e7;
+}
+
+/* Sample Goal Pill Buttons */
+.sample-goal-btn {
+  background: var(--card-nested-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.sample-goal-btn:hover:not(:disabled) {
+  border-color: var(--primary-accent);
+  color: #ffffff;
+  background: rgba(124, 58, 237, 0.35);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+}
+
+[data-theme='light'] .sample-goal-btn {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #000000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='light'] .sample-goal-btn:hover:not(:disabled) {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Inner Glass Cards */
+.glass-inner-card {
+  background: var(--card-nested-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-nested-border);
+  border-radius: 14px;
+  box-shadow: var(--card-nested-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.25s ease;
+}
+
+.glass-inner-card:hover {
+  border-color: var(--glass-border-highlight);
+}
+
+/* Pulse animation */
+@keyframes pulse-glow {
+  0% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0.6; transform: scale(1); }
+}
+
+.pulse {
+  animation: pulse-glow 2.5s infinite ease-in-out;
+}

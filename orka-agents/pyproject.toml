@@ -1,0 +1,13 @@
+[tool.poetry]
+name = "orka-agents"
+version = "0.1.0"
+description = "ORKA Multi-Agent Core & Agent Registry Framework"
+authors = ["ORKA Maintainers"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

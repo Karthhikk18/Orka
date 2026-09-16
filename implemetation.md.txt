@@ -1,0 +1,121 @@
+# ORKA: Autonomous AI Execution Platform — Locked Implementation Plan
+
+This is the frozen, production-grade architectural blueprint for **ORKA (Autonomous AI Execution Platform)**. This plan establishes the repository design, documentation standards, and a series of **Vertical Slices** to build, test, and run the platform incrementally.
+
+---
+
+## Workspace Directory Structure
+
+The repository will be structured as a monorepo in `c:\Users\karth\OneDrive\Desktop\ORKA`:
+
+```
+orka/
+├── orka-core/         # FastAPI Gateway, Auth/RBAC, Secrets (Vault), Auditing
+├── orka-studio/       # React Flow visual drag-and-drop workflow canvas & visualizer
+├── orka-workflow/     # DSL compiler, Execution Simulator, Scheduler, Temporal engines
+├── orka-memory/       # Triple Memory connector (Postgres, Neo4j, Qdrant)
+├── orka-router/       # Intelligent Model Router + Model Registry
+├── orka-agents/       # Agent SDK, Agent Registry, dynamic Plugin loader, base schemas
+├── orka-evaluate/     # Workflow Evaluation Engine & Quality Benchmarker
+├── orka-sdk/          # Python & TypeScript client libraries
+├── orka-dashboard/     # Next.js UI for metrics, analytics, logs, and trace visualization
+├── orka-labs/         # Experimental directory (prompt optimization, custom routing math, agent negotiation)
+├── orka-docs/         # C4 diagrams, whitepaper draft, threat models, security profiles
+│   ├── RFC/           # Request For Comments (e.g., RFC-0001: Workflow DSL)
+│   ├── ADR/           # Architecture Decision Records (e.g., ADR-0001: Selecting Qdrant)
+│   ├── Architecture.md
+│   ├── Roadmap.md
+│   ├── Security.md
+│   ├── Performance.md
+│   └── Whitepaper.md
+├── orka-examples/     # Demo scenarios and deployment configurations
+├── docker-compose.yml # Dev infrastructure (Redpanda, Postgres, Redis, Qdrant, Neo4j, Vault)
+└── README.md          # Workspace bootstrapper and setup guides
+```
+
+---
+
+## Architectural Process: RFCs and ADRs
+
+Before implementing critical modules, we write formal engineering design proposals:
+- **RFCs (Request for Comments):** Define system interfaces and data contracts. We will initialize:
+  - `RFC-0001: Workflow DSL Specification`
+  - `RFC-0002: Dynamic Model & Agent Registries`
+  - `RFC-0003: Triple Memory Engine Interface`
+  - `RFC-0004: Execution Scheduler & Policy Framework`
+- **ADRs (Architecture Decision Records):** Record architectural selections and justifications (e.g., `ADR-0001: Choosing Redpanda over Kafka for Local Dev`, `ADR-0002: Selecting Qdrant as Vector Store`).
+
+---
+
+## Execution Strategy: Vertical Slices
+
+We will build the system iteratively through self-contained vertical slices. Each slice results in a working end-to-end user path.
+
+### Slice 1: The Kernel (Goal -> Compile -> Execute -> Result)
+- **Objective:** Establish the simplest end-to-end execution path.
+- **Frontend:** Next.js input box to submit a goal (e.g., "Ping server") and display a text result.
+- **Backend:** FastAPI Gateway endpoint that routes the goal to a simple single-agent runner.
+- **Execution:** A mock python runner compiles the goal into a single task step, executes it via a shell command or basic mock function, and returns the result to the database and UI.
+
+### Slice 2: Multi-Agent Core
+- **Objective:** Introduce multi-agent coordination under LangGraph.
+- **Agent Registry:** A basic module mapping capabilities (`coder`, `tester`) to specialized LangGraph agents.
+- **Orchestration:** Integrate LangGraph to orchestrate a basic team: a **Planner** agent breaking down the goal into two steps, an **Engineer** agent writing a file, and a **QA** agent validating it.
+- **Output:** The end-to-end run executes through multiple agent turns and displays output on the UI.
+
+### Slice 3: Workflow DSL Compiler
+- **Objective:** Compile natural language goals into a structured, versioned Orka DSL.
+- **Orka DSL Parser:** Define a schema (`RFC-0001`) specifying tasks, dependencies, agent capabilities, policies, and retries.
+- **Compiler:** Write the LLM compiler prompt that parses a user goal and outputs valid Orka DSL YAML/JSON.
+- **Simulator:** A simulation module that calculates execution cost, time, and failure risks by analyzing the compiled DSL before running it.
+
+### Slice 4: Message Broker & Event Sourcing
+- **Objective:** Implement asynchronous event-driven execution and replayability.
+- **Infrastructure:** Set up Redpanda (local Kafka) and Temporal.
+- **Event Store:** Save state transitions (`WorkflowCreated`, `TaskStarted`, `TaskCompleted`) to the Postgres Event Store.
+- **Asynchronous Agents:** Agents listen on Redpanda topics and execute tasks asynchronously.
+- **Replay:** Implement a debug script to replay a previous workflow step-by-step from the event logs.
+
+### Slice 5: Triple Memory Engine
+- **Objective:** Build the memory framework integrating Postgres, Neo4j, and Qdrant.
+- **Graph Schema:** Map execution structures (`Goal -> Workflow -> Task -> Agent -> Tool -> Model -> Result`) in Neo4j.
+- **Vector Index:** Set up Qdrant collections to index codebase contents and past execution logs.
+- **Hybrid Retrieval:** Query service that feeds relevant relational metrics, vector snippets, and graph relations back into agent prompts.
+
+### Slice 6: Model Registry & Intelligent Router
+- **Objective:** Optimize latency, cost, and availability of LLM calls.
+- **Model Registry:** Database store tracking capabilities, pricing, and latency SLAs for Claude, GPT, Gemini, Llama, and Qwen.
+- **Router:** Routing module that intercepts model requests and dynamically targets the best model according to task demands and cost rules.
+
+### Slice 7: Distributed Inference Layer
+- **Objective:** Add open-source local LLM capabilities.
+- **vLLM:** Deploy local serving endpoints for Qwen or Llama with prompt caching.
+- **Ray:** Set up Ray tasks to distribute parallel model requests across local processing threads/GPUs.
+
+### Slice 8: ORKA Studio (Visual Canvas & Tracer)
+- **Objective:** Build the interactive web drag-and-drop workspace builder.
+- **ORKA Studio UI:** React Flow canvas interface to visually drag agents, tools, and policies, compiling the resulting layout directly into Orka DSL.
+- **Visual Tracer:** Connects the UI to the Event Store via WebSockets, dynamically lighting up executed nodes on the canvas.
+
+### Slice 9: ORKA Evaluate (Workflow Evaluation Engine)
+- **Objective:** Add automated benchmarking, quality scoring, and optimization feedback.
+- **Evaluator:** Runner that checks finished executions, scoring quality, retries, and hallucinations.
+- **Learning Loop:** Feeds evaluator ratings back into Qdrant to optimize agent templates automatically.
+
+---
+
+## Technology Stack Choices
+
+| Layer | Choice |
+|---|---|
+| **Frontend UI** | Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, React Flow |
+| **Backend Core** | FastAPI (Python), SQLModel (Pydantic + SQLAlchemy) |
+| **Event Broker** | Redpanda (Local Development), Apache Kafka (Production) |
+| **Orchestration** | Temporal |
+| **Agent Framework** | LangGraph (Python) |
+| **Databases** | PostgreSQL (Relational), Neo4j (Graph DB), Qdrant (Vector DB), Redis (Cache) |
+| **Secrets Management** | HashiCorp Vault |
+| **Telemetry / Tracing** | OpenTelemetry, Prometheus, Grafana, Jaeger |
+| **Distributed Inference** | vLLM, Ray |
+| **Deployment / GitOps** | Docker, Kubernetes, Terraform, ArgoCD |
+| **Package Manager** | `pnpm` (Frontend), `poetry` (Backend) |
