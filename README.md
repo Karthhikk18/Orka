@@ -1,72 +1,105 @@
-# ORKA: Autonomous AI Execution Platform
+# ORKA — Autonomous AI Execution Platform
 
-[![Architecture](https://img.shields.io/badge/Architecture-C4%20Model-blue.svg)](file:///c:/Users/karth/OneDrive/Desktop/ORKA/orka-docs/Architecture.md)
-[![Vision](https://img.shields.io/badge/Vision-Self--Optimizing%20AI%20Runtime-green.svg)](file:///c:/Users/karth/OneDrive/Desktop/ORKA/VISION.md)
-[![Status](https://img.shields.io/badge/Status-v0.0.0--design-orange.svg)](file:///c:/Users/karth/OneDrive/Desktop/ORKA/ROADMAP.md)
+ORKA is an experimental platform for defining, compiling, executing, and inspecting AI-assisted workflows. The repository contains Python packages for workflow compilation and execution, agent orchestration, memory integrations, a FastAPI service, and a React-based studio.
 
-> **"ORKA is a self-optimizing AI runtime that compiles, executes, monitors, and continuously improves AI workflows across models, agents, and infrastructure from a single platform."**
+> **Project status:** Active development. This repository contains working components and tests, but the full platform described in the vision is not yet complete. Treat roadmap items as planned until implemented and verified.
 
----
+## What is in this repository
 
-## 🌟 Strategic Core: Why ORKA?
+| Component | Location | Responsibility |
+|---|---|---|
+| Core API | `orka-core/` | FastAPI application, authentication, organizations, projects, workflow runs, and memory routes |
+| Workflow engine | `orka-workflow/` | Workflow DSL, compilation, simulation, execution, event handling, and replay |
+| Agent runtime | `orka-agents/` | Agent abstractions, registry, orchestration, and worker implementation |
+| Memory package | `orka-memory/` | Relational, graph, vector, and session-oriented memory interfaces |
+| Studio | `orka-studio/` | React/Vite frontend for interacting with ORKA |
+| Architecture docs | `orka-docs/` | Architecture, ADRs, RFCs, and threat model |
 
-Unlike conventional frameworks that simply orchestrate static chains, ORKA introduces an **AI Operating System Abstraction**:
+## Architecture
 
-1. **AI Workflow Compiler:** Compiles high-level goals into optimized execution DAGs before runtime.
-2. **Intelligent Model Router:** Dynamically routes requests based on real-time cost, latency, accuracy, and SLA targets.
-3. **Self-Optimizing Runtime:** Continuous feedback loops automatically optimize future graph executions and node ordering.
-4. **Unified AI Runtime:** Executes models, multi-agent teams, tools (MCP), Python code, and human approvals under a single kernel.
-5. **Multi-Layer Memory Engine:** Seamlessly coordinates Redis, PostgreSQL, Neo4j, and Qdrant under a single interface.
-6. **Universal Execution Graph:** Every step (LLM, REST, Python, DB, Human) is a typed node in a single graph.
-7. **Built-in Telemetry & Observability:** Real-time token tracking, dollar cost breakdowns, latency heatmaps, and execution replay.
-8. **AI OS Abstraction:** Managed runtime platform providing scheduling, memory management, and process isolation.
-
-Read the complete design thesis in [VISION.md](file:///c:/Users/karth/OneDrive/Desktop/ORKA/VISION.md).
-
----
-
-## 🏗️ Repository Architecture
-
-```text
-orka/
-├── orka-core/         # FastAPI Gateway, Auth/RBAC, Audit Engine
-├── orka-workflow/     # Orka DSL Compiler, Simulator, Universal Execution Graph Engine
-├── orka-router/       # Intelligent Model Router & Capability Registry
-├── orka-memory/       # Triple Memory Connector (Postgres + Neo4j + Qdrant + Redis)
-├── orka-agents/       # LangGraph Multi-Agent Orchestrator & Plugin Loader
-├── orka-evaluate/     # Workflow Evaluator & Self-Optimization Feedback Engine
-├── orka-studio/       # React Flow Drag-and-Drop Visual Canvas (Port 3000)
-├── orka-dashboard/    # Next.js Telemetry & Observability Dashboard
-├── orka-docs/         # Architecture (C4 Diagrams), RFCs, ADRs, Threat Models
-│   ├── Architecture.md
-│   ├── RFC/           # Request For Comments (RFC-0001 DSL, RFC-0002 Registries)
-│   └── ADR/           # Architecture Decision Records
-└── docker-compose.yml # Dev Infrastructure (Postgres, Neo4j, Qdrant, Redpanda, Temporal)
+```mermaid
+flowchart TD
+    UI[ORKA Studio] --> API[ORKA Core API]
+    API --> WF[Workflow Compiler and Executor]
+    API --> AG[Agent Orchestrator]
+    API --> MEM[Memory Interfaces]
+    WF --> EVENTS[Workflow Events and Replay]
+    AG --> EVENTS
+    MEM --> DB[(Configured Storage Services)]
 ```
 
----
+The diagram shows the intended relationships between repository components; it does not imply that every external service or distributed deployment path is fully integrated.
 
-## 🚀 Development Roadmap (Vertical Slices)
+## Technology
 
-| Slice | Phase | Deliverable | Status |
-| :--- | :--- | :--- | :---: |
-| **Slice 0** | **Architecture & Design** | C4 Diagrams, ADRs, RFCs, Vision Thesis | 🟢 Complete |
-| **Slice 1** | **The Kernel** | Goal -> Compiler -> Execute -> Result pipeline | 🟢 Complete |
-| **Slice 2** | **Multi-Agent Core** | LangGraph team (Planner, Coder, QA) | 🟢 Complete |
-| **Slice 3** | **DSL Integration** | Workflow DSL compiler & simulator | 🟢 Complete |
-| **Slice 4** | **Event Sourcing** | Redpanda + Temporal execution replay | 🟢 Complete |
-| **Slice 5** | **Triple Memory Engine** | Postgres + Neo4j + Qdrant hybrid retrieval | ⬜ Planned |
-| **Slice 6** | **Model Router** | Model Registry + SLA cost/latency router | ⬜ Planned |
-| **Slice 7** | **Distributed Inference** | vLLM + Ray model scaling environment | ⬜ Planned |
-| **Slice 8** | **ORKA Studio** | React Flow Visual Canvas & WebSocket Tracer | ⬜ Planned |
-| **Slice 9** | **ORKA Intelligence** | Self-Optimization loop & quality evaluator | ⬜ Planned |
+- **Backend:** Python, FastAPI, SQLModel
+- **Workflow:** Python, Pydantic, custom workflow DSL and execution components
+- **Agents:** Python agent abstractions and orchestration
+- **Memory:** PostgreSQL/SQLite-oriented relational support, Neo4j graph support, Qdrant vector support, and Redis integration
+- **Frontend:** React and Vite
+- **Local infrastructure:** Docker Compose services for PostgreSQL, Redis, Redpanda, Qdrant, Neo4j, and Temporal
 
----
+## Repository documentation
 
-## 📚 Documentation & Reference
+- [Product vision](VISION.md)
+- [Development roadmap](ROADMAP.md)
+- [Engineering guidelines](ENGINEERING.md)
+- [Architecture](orka-docs/Architecture.md)
+- [Threat model](orka-docs/ThreatModel.md)
+- [Phase 0–1 summary](PHASE_0_1_SUMMARY.md)
+- [Architecture decision records](orka-docs/ADR/)
+- [Request for comments](orka-docs/RFC/)
 
-- 📖 [Vision & Product Thesis](file:///c:/Users/karth/OneDrive/Desktop/ORKA/VISION.md)
-- 📐 [C4 Architecture Diagrams](file:///c:/Users/karth/OneDrive/Desktop/ORKA/orka-docs/Architecture.md)
-- 🛠️ [Engineering Standards & Guidelines](file:///c:/Users/karth/OneDrive/Desktop/ORKA/ENGINEERING.md)
-- 🗺️ [Detailed Development Roadmap](file:///c:/Users/karth/OneDrive/Desktop/ORKA/ROADMAP.md)
-- 🔒 [Threat Model & Security Profile](file:///c:/Users/karth/OneDrive/Desktop/ORKA/orka-docs/ThreatModel.md)
+## Local infrastructure
+
+Install Docker Desktop or Docker Engine with the Compose plugin, then start the supporting services:
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+The Compose file exposes service ports for local development. Its credentials are development defaults only; do not reuse them in a shared or production environment. Stop the services with:
+
+```bash
+docker compose down
+```
+
+To remove local persisted data as well, use `docker compose down -v`. This deletes the named development volumes.
+
+## Python packages and tests
+
+The Python components are maintained as separate Poetry projects. For a component:
+
+```bash
+cd orka-workflow
+poetry install
+poetry run pytest
+```
+
+The same pattern applies to `orka-core`, `orka-agents`, and `orka-memory`. Install each package's dependencies in its own directory before running its tests.
+
+To start the core API after installing its dependencies:
+
+```bash
+cd orka-core
+poetry run uvicorn app.main:app --reload
+```
+
+The API's OpenAPI document is available at `/api/v1/openapi.json` while the service is running.
+
+## Configuration and security
+
+Configure secrets and service URLs through environment variables. Never commit real API keys, database passwords, or signing secrets. The current codebase includes development defaults in some configuration paths; replace these before exposing a deployment to the internet.
+
+## Development priorities
+
+1. Consolidate package installation and root-level developer commands.
+2. Validate the end-to-end workflow execution path with integration tests.
+3. Make external service integrations configurable and fail clearly when unavailable.
+4. Add reproducible API and frontend setup instructions.
+5. Track completed capabilities separately from planned architecture.
+
+## License
+
+No license file is currently present in this repository. Unless a license is added, standard copyright restrictions apply.
